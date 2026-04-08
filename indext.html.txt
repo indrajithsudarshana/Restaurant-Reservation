@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookora - Restaurant Reservations Made Easy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================== CSS VARIABLES & RESET ==================== */
+        :root {
+            --primary: #ff5a5f;
+            --primary-hover: #e04e52;
+            --secondary: #2c3e50;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--secondary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            margin-top: 70px;
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .search-field {
+            text-align: left;
+        }
+
+        .search-field label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-field input:focus,
+        .search-field select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,90,95,0.3);
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        /* ==================== FEATURED RESTAURANTS ==================== */
+        .restaurants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .restaurant-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .restaurant-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .card-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .card-cuisine {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .price-range {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .available-times {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .time-slot {
+            padding: 0.3rem 0.8rem;
+            background: var(--bg-light);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* ==================== HOW IT WORKS ==================== */
+        .how-it-works {
+            background: var(--white);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .step {
+            padding: 2rem;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), #ff8a8e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(255,90,95,0.3);
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--text-light);
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: #bdc3c7;
+        }
+
+        /* ==================== RESTAURANTS LISTING PAGE ==================== */
+        .page-header {
+            margin-top: 70px;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .filters-section {
+            background: var(--white);
+            padding: 2rem;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .filters-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.6rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            min-width: 150px;
+        }
+
+        .btn-filter {
+            background: var(--bg-light);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-filter:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .listing-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .listing-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .listing-image {
+            height: 220px;
+            position: relative;
+        }
+
+        .listing-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .listing-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .listing-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .listing-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .listing-meta {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .listing-times {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .time-btn {
+            padding: 0.4rem 1rem;
+            background: var(--bg-light);
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .time-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .btn-reserve {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        /* ==================== RESTAURANT DETAILS PAGE ==================== */
+        .details-header {
+            margin-top: 70px;
+            position: relative;
+            height: 50vh;
+            min-height: 400px;
+        }
+
+        .details-banner {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .details-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 3rem 2rem;
+            color: var(--white);
+        }
+
+        .details-title {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .details-meta {
+            display: flex;
+            gap: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .details-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .details-main h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            height: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .info-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .booking-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .booking-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .booking-form h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .slot-btn {
+            padding: 0.6rem;
+            border: 2px solid #e0e0e0;
+            background: var(--white);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .slot-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .slot-btn.selected {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .slot-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f0f0f0;
+        }
+
+        /* ==================== MY BOOKINGS PAGE ==================== */
+        .bookings-container {
+            max-width: 1000px;
+            margin: 7rem auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .bookings-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .bookings-header h1 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .booking-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .booking-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .booking-info h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-details {
+            display: flex;
+            gap: 2rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .booking-details span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .booking-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-cancel:hover {
+            background: #e74c3c;
+            color: var(--white);
+        }
+
+        .btn-view {
+            background: var(--bg-light);
+            border: none;
+            color: var(--secondary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* ==================== MODAL & TOAST ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalPop 0.3s ease;
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: #d4edda;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: #28a745;
+            font-size: 2.5rem;
+        }
+
+        .modal-content h2 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalPop {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 968px) {
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .details-container {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .booking-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .booking-image {
+                margin: 0 auto;
+            }
+
+            .booking-details {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero {
+                height: auto;
+                padding: 6rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-group select,
+            .filter-group input {
+                width: 100%;
+            }
+
+            .listing-container {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+
+            .details-title {
+                font-size: 2rem;
+            }
+
+            .details-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* ==================== UTILITY CLASSES ==================== */
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-utensils"></i>
+                Bookora
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('restaurants')">Restaurants</a></li>
+                <li><a href="#" onclick="showPage('bookings')">My Bookings</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Discover & Book the Best Restaurants</h1>
+                <p>Find the perfect table for any occasion, from cozy dinners to celebrations</p>
+                <div class="search-box">
+                    <div class="search-field">
+                        <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <input type="text" id="homeLocation" placeholder="City or Area">
+                    </div>
+                    <div class="search-field">
+                        <label><i class="fas fa-calendar"></i> Date</label>
+                        <input type="date" id="homeDate">
+                    </div>
+                    <div class="search-field">
+                        <label><i class="fas fa-clock"></i> Time</label>
+                        <select id="homeTime">
+                            <option>7:00 PM</option>
+                            <option>7:30 PM</option>
+                            <option>8:00 PM</option>
+                            <option>8:30 PM</option>
+                            <option>9:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label><i class="fas fa-users"></i> Guests</label>
+                        <select id="homeGuests">
+                            <option>2 People</option>
+                            <option>4 People</option>
+                            <option>6 People</option>
+                            <option>8+ People</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="searchRestaurants()">
+                        <i class="fas fa-search"></i> Find a Table
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Restaurants -->
+        <div class="section">
+            <h2 class="section-title">Featured Restaurants</h2>
+            <div class="restaurants-grid" id="featuredGrid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="section how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Search</h3>
+                    <p>Browse thousands of restaurants by location, cuisine, or occasion</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Book</h3>
+                    <p>Select your preferred date, time, and party size instantly</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Enjoy</h3>
+                    <p>Show up and enjoy your dining experience. It's that simple!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="section">
+            <h2 class="section-title">What Diners Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">Bookora made planning our anniversary dinner so easy! Found a perfect rooftop restaurant with amazing views. Highly recommend!</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Sarah" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Dined at The Skyline</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">As a food critic, I book restaurants constantly. Bookora's interface is seamless and the confirmation system is reliable.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Michael" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Food Critic</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">Great for group bookings! Reserved a table for 12 for my birthday in minutes. The restaurant even saw my special requests.</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Emma" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Emma Williams</h4>
+                            <p>Dined at La Piazza</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RESTAURANTS LISTING PAGE ==================== -->
+    <section id="restaurants" class="page-section">
+        <div class="page-header">
+            <h1>Explore Restaurants</h1>
+            <p>Find and book the perfect dining spot</p>
+        </div>
+
+        <div class="filters-section">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label>Cuisine:</label>
+                    <select id="cuisineFilter" onchange="filterRestaurants()">
+                        <option value="all">All Cuisines</option>
+                        <option value="Italian">Italian</option>
+                        <option value="Japanese">Japanese</option>
+                        <option value="American">American</option>
+                        <option value="French">French</option>
+                        <option value="Indian">Indian</option>
+                        <option value="Mediterranean">Mediterranean</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Price:</label>
+                    <select id="priceFilter" onchange="filterRestaurants()">
+                        <option value="all">All Prices</option>
+                        <option value="$">$ (Under $30)</option>
+                        <option value="$$">$$ ($30-60)</option>
+                        <option value="$$$">$$$ ($60-100)</option>
+                        <option value="$$$$">$$$$ ($100+)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Rating:</label>
+                    <select id="ratingFilter" onchange="filterRestaurants()">
+                        <option value="all">All Ratings</option>
+                        <option value="4.5">4.5+ Stars</option>
+                        <option value="4.0">4.0+ Stars</option>
+                        <option value="3.5">3.5+ Stars</option>
+                    </select>
+                </div>
+                <button class="btn-filter" onclick="resetFilters()">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="listing-container" id="restaurantsList">
+            <!-- Populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== RESTAURANT DETAILS PAGE ==================== -->
+    <section id="details" class="page-section">
+        <div class="details-header">
+            <img src="" alt="Restaurant" class="details-banner" id="detailBanner">
+            <div class="details-overlay">
+                <h1 class="details-title" id="detailName">Restaurant Name</h1>
+                <div class="details-meta">
+                    <span id="detailCuisine"><i class="fas fa-utensils"></i> Cuisine</span>
+                    <span id="detailRating"><i class="fas fa-star"></i> 4.8 (120 reviews)</span>
+                    <span id="detailAddress"><i class="fas fa-map-marker-alt"></i> Address</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-container">
+            <div class="details-main">
+                <div class="info-section">
+                    <h2>About</h2>
+                    <p id="detailDescription">Experience exquisite dining in an elegant atmosphere. Our chef brings years of culinary expertise to create memorable dishes using only the freshest ingredients.</p>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <p id="detailPhone">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours</strong>
+                            <p>Mon-Sun: 11:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Gallery</h2>
+                <div class="gallery-grid" id="detailGallery">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <div class="info-section">
+                    <h2>Amenities</h2>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <div class="info-item">
+                            <i class="fas fa-wifi"></i>
+                            <span>Free WiFi</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wheelchair"></i>
+                            <span>Wheelchair Accessible</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wine-glass"></i>
+                            <span>Full Bar</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-parking"></i>
+                            <span>Valet Parking</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-sidebar">
+                <div class="booking-form">
+                    <h3>Make a Reservation</h3>
+                    <form id="bookingForm" onsubmit="confirmBooking(event)">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="bookDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Time</label>
+                            <div class="time-slots" id="timeSlots">
+                                <!-- Generated by JS -->
+                            </div>
+                            <input type="hidden" id="selectedTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Guests</label>
+                            <select id="bookGuests" required>
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5 People</option>
+                                <option value="6">6 People</option>
+                                <option value="7">7 People</option>
+                                <option value="8">8+ People</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="bookName" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="bookEmail" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="bookPhone" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">
+                            Confirm Reservation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MY BOOKINGS PAGE ==================== -->
+    <section id="bookings" class="page-section">
+        <div class="bookings-container">
+            <div class="bookings-header">
+                <h1>My Reservations</h1>
+                <p>Manage your upcoming dining experiences</p>
+            </div>
+            <div id="bookingsList">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Bookora</h3>
+                <p>Making restaurant reservations simple, fast, and reliable. Discover your next favorite dining spot with us.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('restaurants')">Restaurants</a></li>
+                    <li><a href="#" onclick="showPage('bookings')">My Bookings</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> support@bookora.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (800) 555-0199</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Market St, San Francisco, CA</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bookora. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL ==================== -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Reservation Confirmed!</h2>
+            <p>Your table has been booked successfully. A confirmation email has been sent to you.</p>
+            <button class="btn-primary" onclick="closeModal()">View My Bookings</button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div class="toast" id="toast">
+        <i class="fas fa-info-circle"></i>
+        <span id="toastMessage">Operation successful</span>
+    </div>
+
+    <script>
+        // ==================== DATA ====================
+        const restaurants = [
+            {
+                id: 1,
+                name: "The Skyline Grill",
+                cuisine: "American",
+                rating: 4.8,
+                reviews: 324,
+                price: "$$$",
+                location: "Downtown",
+                address: "350 Fifth Avenue, New York, NY",
+                phone: "+1 (212) 555-0123",
+                image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800",
+                gallery: [
+                    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400",
+                    "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400",
+                    "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=400"
+                ],
+                description: "Elevated American cuisine with breathtaking city views. Perfect for special occasions and business dinners.",
+                times: ["5:30 PM", "6:00 PM", "7:30 PM", "8:00 PM", "9:00 PM"]
+            },
+            {
+                id: 2,
+                name: "Sakura Sushi Bar",
+                cuisine: "Japanese",
+                rating: 4.9,
+                reviews: 512,
+                price: "$$$$",
+                location: "Midtown",
+                address: "245 Park Avenue, New York, NY",
+                phone: "+1 (212) 555-0456",
+                image: "https://images.unsplash.com/photo-1579027989536-b7b1f875659b?w=800",
+                gallery: [
+                    "https://images.unsplash.com/photo-1553621042-f6e147245754?w=400",
+                    "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=400",
+                    "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=400"
+                ],
+                description: "Authentic Japanese omakase experience with the freshest fish flown in daily from Tokyo's Tsukiji Market.",
+                times: ["6:00 PM", "6:30 PM", "8:00 PM", "8:30 PM"]
+            },
+            {
+                id: 3,
+                name: "Trattoria Roma",
+                cuisine: "Italian",
+                rating: 4.6,
+                reviews: 289,
+                price: "$$",
+                location: "Little Italy",
+                address: "189 Hester Street, New York, NY",
+                phone: "+1 (212) 555-0789",
+                image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800",
+                gallery: [
+                    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400",
+                    "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400",
+                    "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400"
+                ],
+                description: "Family-owned Italian restaurant serving traditional Roman dishes and wood-fired pizzas since 1985.",
+                times: ["5:00 PM", "6:30 PM", "7:00 PM", "8:30 PM", "9:30 PM"]
+            },
+            {
+                id: 4,
+                name: "Le Petit Bistro",
+                cuisine: "French",
+                rating: 4.7,
+                reviews: 198,
+                price: "$$$",
+                location: "SoHo",
+                address: "128 Spring Street, New York, NY",
+                phone: "+1 (212) 555-0321",
+                image: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=800",
+                gallery: [
+                    "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=400",
+                    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400",
+                    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400"
+                ],
+                description: "Intimate French bistro offering classic dishes with a modern twist. Extensive wine list featuring French regions.",
+                times: ["6:00 PM", "7:30 PM", "8:00 PM", "9:30 PM"]
+            },
+            {
+                id: 5,
+                name: "Spice Garden",
+                cuisine: "Indian",
+                rating: 4.5,
+                reviews: 156,
+                price: "$$",
+                location: "East Village",
+                address: "76 East 4th Street, New York, NY",
+                phone: "+1 (212) 555-0654",
+                image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800",
+                gallery: [
+                    "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400",
+                    "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400",
+                    "https://images.unsplash.com/photo-1606471191009-63994c53433b?w=400"
+                ],
+                description: "Authentic Indian flavors with contemporary presentation. Specializing in tandoori dishes and regional curries.",
+                times: ["5:30 PM", "7:00 PM", "8:30 PM", "9:00 PM"]
+            },
+            {
+                id: 6,
+                name: "Mediterranean Blue",
+                cuisine: "Mediterranean",
+                rating: 4.4,
+                reviews: 134,
+                price: "$$",
+                location: "Chelsea",
+                address: "234 West 23rd Street, New York, NY",
+                phone: "+1 (212) 555-0987",
+                image: "https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800",
+                gallery: [
+                    "https://images.unsplash.com/photo-1544148103-0773bf10d330?w=400",
+                    "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400",
+                    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400"
+                ],
+                description: "Coastal Mediterranean cuisine featuring fresh seafood, mezze platters, and an impressive selection of olive oils.",
+                times: ["6:00 PM", "7:00 PM", "8:00 PM", "9:00 PM"]
+            }
+        ];
+
+        let currentRestaurant = null;
+        let bookings = JSON.parse(localStorage.getItem('bookora_bookings')) || [];
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('homeDate').value = today;
+            document.getElementById('homeDate').min = today;
+            document.getElementById('bookDate').value = today;
+            document.getElementById('bookDate').min = today;
+
+            // Initialize displays
+            renderFeaturedRestaurants();
+            renderRestaurantsList();
+            renderBookings();
+
+            // Mobile menu toggle
+            document.getElementById('hamburger').addEventListener('click', toggleMenu);
+        });
+
+        // ==================== NAVIGATION ====================
+        function showPage(pageName) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show requested section
+            document.getElementById(pageName).classList.add('active');
+
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Show/hide footer (only on home)
+            const footer = document.getElementById('footer');
+            if (pageName === 'home') {
+                footer.style.display = 'block';
+            } else {
+                footer.style.display = 'none';
+            }
+
+            // Refresh bookings if on bookings page
+            if (pageName === 'bookings') {
+                renderBookings();
+            }
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderFeaturedRestaurants() {
+            const grid = document.getElementById('featuredGrid');
+            const featured = restaurants.slice(0, 3);
+            
+            grid.innerHTML = featured.map(rest => `
+                <div class="restaurant-card" onclick="showRestaurantDetails(${rest.id})">
+                    <div class="card-image">
+                        <img src="${rest.image}" alt="${rest.name}">
+                        <span class="card-badge">${rest.cuisine}</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">${rest.name}</h3>
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i> ${rest.rating}
+                            </div>
+                        </div>
+                        <p class="card-cuisine">${rest.cuisine} • ${rest.price} • ${rest.location}</p>
+                        <div class="card-footer">
+                            <span class="price-range">${rest.price}</span>
+                            <div class="available-times">
+                                ${rest.times.slice(0, 3).map(t => `<span class="time-slot">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderRestaurantsList() {
+            const container = document.getElementById('restaurantsList');
+            
+            container.innerHTML = restaurants.map(rest => `
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <img src="${rest.image}" alt="${rest.name}">
+                    </div>
+                    <div class="listing-content">
+                        <div class="listing-header">
+                            <h3 class="listing-title">${rest.name}</h3>
+                            <div class="card-rating">
+                                <i class="fas fa-star"></i> ${rest.rating}
+                            </div>
+                        </div>
+                        <p class="listing-meta">${rest.cuisine} • ${rest.price} • ${rest.reviews} reviews</p>
+                        <div class="listing-times">
+                            ${rest.times.map(t => `<button class="time-btn" onclick="quickBook(${rest.id}, '${t}')">${t}</button>`).join('')}
+                        </div>
+                        <button class="btn-primary btn-reserve" onclick="showRestaurantDetails(${rest.id})">
+                            Reserve Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderBookings() {
+            const container = document.getElementById('bookingsList');
+            
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No reservations yet</h3>
+                        <p>Start exploring restaurants and book your first table!</p>
+                        <button class="btn-primary" onclick="showPage('restaurants')" style="margin-top: 1rem;">
+                            Find Restaurants
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookings.map((booking, index) => `
+                <div class="booking-card">
+                    <img src="${booking.restaurantImage}" alt="${booking.restaurantName}" class="booking-image">
+                    <div class="booking-info">
+                        <h3>${booking.restaurantName}</h3>
+                        <div class="booking-details">
+                            <span><i class="fas fa-calendar"></i> ${booking.date}</span>
+                            <span><i class="fas fa-clock"></i> ${booking.time}</span>
+                            <span><i class="fas fa-users"></i> ${booking.guests} Guests</span>
+                            <span><i class="fas fa-check-circle" style="color: #28a745;"></i> Confirmed</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <button class="btn-view" onclick="showRestaurantDetails(${booking.restaurantId})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn-cancel" onclick="cancelBooking(${index})">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== FILTERING ====================
+        function filterRestaurants() {
+            const cuisine = document.getElementById('cuisineFilter').value;
+            const price = document.getElementById('priceFilter').value;
+            const rating = document.getElementById('ratingFilter').value;
+
+            let filtered = restaurants;
+
+            if (cuisine !== 'all') {
+                filtered = filtered.filter(r => r.cuisine === cuisine);
+            }
+            if (price !== 'all') {
+                filtered = filtered.filter(r => r.price === price);
+            }
+            if (rating !== 'all') {
+                filtered = filtered.filter(r => r.rating >= parseFloat(rating));
+            }
+
+            const container = document.getElementById('restaurantsList');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <i class="fas fa-search"></i>
+                        <h3>No restaurants found</h3>
+                        <p>Try adjusting your filters</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = filtered.map(rest => `
+                    <div class="listing-card">
+                        <div class="listing-image">
+                            <img src="${rest.image}" alt="${rest.name}">
+                        </div>
+                        <div class="listing-content">
+                            <div class="listing-header">
+                                <h3 class="listing-title">${rest.name}</h3>
+                                <div class="card-rating">
+                                    <i class="fas fa-star"></i> ${rest.rating}
+                                </div>
+                            </div>
+                            <p class="listing-meta">${rest.cuisine} • ${rest.price} • ${rest.reviews} reviews</p>
+                            <div class="listing-times">
+                                ${rest.times.map(t => `<button class="time-btn" onclick="quickBook(${rest.id}, '${t}')">${t}</button>`).join('')}
+                            </div>
+                            <button class="btn-primary btn-reserve" onclick="showRestaurantDetails(${rest.id})">
+                                Reserve Now
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('cuisineFilter').value = 'all';
+            document.getElementById('priceFilter').value = 'all';
+            document.getElementById('ratingFilter').value = 'all';
+            renderRestaurantsList();
+        }
+
+        function searchRestaurants() {
+            const location = document.getElementById('homeLocation').value;
+            showPage('restaurants');
+            showToast(`Searching restaurants${location ? ' in ' + location : ''}...`);
+        }
+
+        // ==================== RESTAURANT DETAILS ====================
+        function showRestaurantDetails(id) {
+            currentRestaurant = restaurants.find(r => r.id === id);
+            if (!currentRestaurant) return;
+
+            // Populate details
+            document.getElementById('detailBanner').src = currentRestaurant.image;
+            document.getElementById('detailName').textContent = currentRestaurant.name;
+            document.getElementById('detailCuisine').innerHTML = `<i class="fas fa-utensils"></i> ${currentRestaurant.cuisine}`;
+            document.getElementById('detailRating').innerHTML = `<i class="fas fa-star"></i> ${currentRestaurant.rating} (${currentRestaurant.reviews} reviews)`;
+            document.getElementById('detailAddress').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${currentRestaurant.address}`;
+            document.getElementById('detailDescription').textContent = currentRestaurant.description;
+            document.getElementById('detailPhone').textContent = currentRestaurant.phone;
+
+            // Populate gallery
+            document.getElementById('detailGallery').innerHTML = currentRestaurant.gallery.map(img => `
+                <div class="gallery-item">
+                    <img src="${img}" alt="Gallery">
+                </div>
+            `).join('');
+
+            // Generate time slots
+            generateTimeSlots();
+
+            showPage('details');
+        }
+
+        function generateTimeSlots() {
+            const container = document.getElementById('timeSlots');
+            const slots = currentRestaurant ? currentRestaurant.times : ['6:00 PM', '7:00 PM', '8:00 PM'];
+            
+            container.innerHTML = slots.map(time => `
+                <button type="button" class="slot-btn" onclick="selectTime(this, '${time}')">${time}</button>
+            `).join('');
+        }
+
+        function selectTime(btn, time) {
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('selectedTime').value = time;
+        }
+
+        function quickBook(id, time) {
+            showRestaurantDetails(id);
+            // Pre-select time
+            setTimeout(() => {
+                const buttons = document.querySelectorAll('.slot-btn');
+                buttons.forEach(btn => {
+                    if (btn.textContent === time) {
+                        selectTime(btn, time);
+                    }
+                });
+            }, 100);
+        }
+
+        // ==================== BOOKING SYSTEM ====================
+        function confirmBooking(e) {
+            e.preventDefault();
+
+            if (!currentRestaurant) return;
+
+            const time = document.getElementById('selectedTime').value;
+            if (!time) {
+                showToast('Please select a time slot');
+                return;
+            }
+
+            const booking = {
+                id: Date.now(),
+                restaurantId: currentRestaurant.id,
+                restaurantName: currentRestaurant.name,
+                restaurantImage: currentRestaurant.image,
+                date: document.getElementById('bookDate').value,
+                time: time,
+                guests: document.getElementById('bookGuests').value,
+                name: document.getElementById('bookName').value,
+                email: document.getElementById('bookEmail').value,
+                phone: document.getElementById('bookPhone').value,
+                createdAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            bookings.push(booking);
+            localStorage.setItem('bookora_bookings', JSON.stringify(bookings));
+
+            // Show success modal
+            document.getElementById('successModal').classList.add('active');
+            
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById('selectedTime').value = '';
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+            showPage('bookings');
+        }
+
+        function cancelBooking(index) {
+            if (confirm('Are you sure you want to cancel this reservation?')) {
+                bookings.splice(index, 1);
+                localStorage.setItem('bookora_bookings', JSON.stringify(bookings));
+                renderBookings();
+                showToast('Reservation cancelled successfully');
+            }
+        }
+
+        // ==================== UTILITY ====================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
